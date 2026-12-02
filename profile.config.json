@@ -1,0 +1,17 @@
+{
+  "login": "leandro-csf",
+  "timezone": "America/Sao_Paulo",
+  "commitWindowDays": 365,
+  "groups": [
+    {
+      "id": "publico",
+      "title": "Dados públicos",
+      "summary": "Portais de transparência, sistemas de governo, painéis de BI e publicações oficiais, normalizados em bases únicas e consultáveis."
+    },
+    {
+      "id": "mercado",
+      "title": "Mercado e e-commerce",
+      "summary": "Preços, ofertas e vagas, com histórico próprio para detectar mudanças reais e alertas automáticos."
+    }
+  ]
+}

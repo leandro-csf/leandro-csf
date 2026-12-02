@@ -1,0 +1,50 @@
+name: Atualizar README do perfil
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # toda segunda, 06:00 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.template.md
+      - profile.config.json
+      - scripts/**
+      - .github/workflows/update-readme.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gerar README
+        env:
+          # Token com leitura dos repositórios privados e lista de projetos (JSON).
+          # Ver scripts/README.md. Sem eles, o README atual é mantido.
+          GH_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          PROFILE_PROJECTS: ${{ secrets.PROFILE_PROJECTS }}
+        run: node scripts/build-readme.mjs
+
+      - name: Commit se houver mudança
+        run: |
+          if [ -n "$(git status --porcelain README.md)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "docs: atualiza README do perfil [skip ci]"
+            git push
+          else
+            echo "README já está atualizado."
+          fi
